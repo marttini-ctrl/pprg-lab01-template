@@ -40,16 +40,52 @@ public static class Program
             { '#', '.', '.', '.', '#' },
             { '#', '#', '#', '#', '#' }
         };
+        
+        for (int x = 0; x < map.GetLength(0); x++)
+        {
+            for (int y = 0; y < map.GetLength(1); y++)
+            {
+                Console.Write(map[x, y]);
+            }
 
-        // TODO: wyświetl mapę wierszami za pomocą dwóch pętli.
+            Console.WriteLine();
+        }
+
         Console.WriteLine($"Mapa ma {map.GetLength(0)} wiersze i {map.GetLength(1)} kolumn.");
+        Console.WriteLine($"Ilość pól ma mapie: {map.Length}");
+        // W przypadku prostokątnej mapy łatwiej zauważyć błąd bo 
+        // ilość wierszy i kolumn różnią się od siebie
     }
 
     private static void Task2()
     {
-        char[,] map = new char[7, 12];
+        const int width = 12;
+        const int height = 7;
+        char[,] map = new char[height, width];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                if (x == 0 || x == width - 1 || y == 0 || y == height - 1)
+                {
+                    map[y, x] = '#';
+                }
+                else
+                {
+                    map[y, x] = '.';
+                }
+            }
+        }
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
         // TODO: wypełnij krawędzie '#', a wnętrze '.'.
-        MapRenderer.Print(map);
     }
 
     private static void Task3()

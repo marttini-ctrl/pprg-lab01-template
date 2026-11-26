@@ -5,8 +5,36 @@ public static class DungeonMap
     public static char[,] Create(int width, int height)
     {
         char[,] map = new char[height, width];
-
-        // TODO: zbuduj podłogę i ściany na krawędziach.
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                if (x ==9 && y ==0)
+                {
+                        map[y, x] = '>';
+                }
+               else if (x == 7 && y == 3)
+                {
+                        map[y, x] = '$';
+                }
+                else if (x == 0 || x == width - 1 || y == 0 || y == height - 1)
+                {
+                    map[y, x] = '#';
+                }
+                else 
+                {
+                    map[y, x] = '.';
+                }
+            }
+        }
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                Console.Write(map[y, x]);
+            }
+            Console.WriteLine();
+        }
         return map;
     }
 
