@@ -17,6 +17,10 @@ public static class DungeonMap
                 {
                         map[y, x] = '$';
                 }
+                else if (x == 8 && y == 3 || x == 3 && y == 5 || x == 8 && y == 2)
+                {
+                    map[y, x] = '#';
+                }
                 else if (x == 0 || x == width - 1 || y == 0 || y == height - 1)
                 {
                     map[y, x] = '#';

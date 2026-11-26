@@ -92,7 +92,7 @@ public static class Program
     {
         char[,] map = DungeonMap.Create(12, 7);
         // TODO: dodaj wyjście, skarb i przeszkody.
-        MapRenderer.Print(map);
+        
     }
 
     private static void Task4()
