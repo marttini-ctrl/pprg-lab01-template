@@ -4,41 +4,28 @@ public static class DungeonMap
 {
     public static char[,] Create(int width, int height)
     {
-        char[,] map = new char[height, width];
-        for (int x = 0; x < width; x++)
+        if (width < 3 || height < 3)
         {
-            for (int y = 0; y < height; y++)
+            Console.WriteLine("Invalid width or height");
+        }
+        char[,] map = new char[height, width];
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
             {
-                if (x ==9 && y ==0)
-                {
-                        map[y, x] = '>';
-                }
-               else if (x == 7 && y == 3)
-                {
-                        map[y, x] = '$';
-                }
-                else if (x == 8 && y == 3 || x == 3 && y == 5 || x == 8 && y == 2)
+                if (x == 0 || x == width - 1 ||
+                    y == 0 || y == height - 1)
                 {
                     map[y, x] = '#';
                 }
-                else if (x == 0 || x == width - 1 || y == 0 || y == height - 1)
-                {
-                    map[y, x] = '#';
-                }
-                else 
+                else
                 {
                     map[y, x] = '.';
                 }
             }
         }
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                Console.Write(map[y, x]);
-            }
-            Console.WriteLine();
-        }
+
         return map;
     }
 
@@ -54,27 +41,54 @@ public static class DungeonMap
 
     public static bool IsInside(char[,] map, int x, int y)
     {
-        // TODO: sprawdź cztery granice przed odczytem map[y, x].
-        return false;
+        int width = map.GetLength(1);
+        int height = map.GetLength(0);
+        return x >= 0 && x < width && y >= 0 && y < height;
+        
     }
 
     public static bool IsWalkable(char[,] map, int x, int y)
     {
-        // TODO: pole jest dostępne, gdy leży na mapie i nie jest ścianą.
-        return false;
+        return IsInside(map, x, y) && map[y, x] != '#';
     }
 
     public static int CountSymbol(char[,] map, char symbol)
     {
-        // TODO: policz wystąpienia symbolu na całej mapie.
-        return 0;
+        int count = 0;
+
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == symbol)
+                {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 
     public static bool TryFindSymbol(char[,] map, char symbol, out int foundX, out int foundY)
     {
-        // TODO: zwróć współrzędne pierwszego wystąpienia.
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                if (map[y, x] == symbol)
+                {
+                    foundX = x;
+                    foundY = y;
+
+                    return true;
+                }
+            }
+        }
+
         foundX = -1;
         foundY = -1;
+
         return false;
     }
 }

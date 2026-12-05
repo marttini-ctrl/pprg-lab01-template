@@ -8,19 +8,19 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\s37390\\.nuget\\packages\\": {}
+    "C:\\Users\\marta\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "Z:\\PPRG\\pprg-lab01-template\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
+      "projectUniqueName": "C:\\Users\\marta\\Documents\\pprg-lab01-template\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
       "projectName": "FirstDungeonMap.Core",
-      "projectPath": "Z:\\PPRG\\pprg-lab01-template\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
-      "packagesPath": "C:\\Users\\s37390\\.nuget\\packages\\",
-      "outputPath": "Z:\\PPRG\\pprg-lab01-template\\src\\DungeonMap\\FirstDungeonMap.Core\\obj\\",
+      "projectPath": "C:\\Users\\marta\\Documents\\pprg-lab01-template\\src\\DungeonMap\\FirstDungeonMap.Core\\FirstDungeonMap.Core.csproj",
+      "packagesPath": "C:\\Users\\marta\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\marta\\Documents\\pprg-lab01-template\\src\\DungeonMap\\FirstDungeonMap.Core\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\s37390\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\marta\\AppData\\Roaming\\NuGet\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -67,7 +67,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

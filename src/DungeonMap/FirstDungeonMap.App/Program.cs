@@ -85,27 +85,48 @@ public static class Program
             }
             Console.WriteLine();
         }
-        // TODO: wypełnij krawędzie '#', a wnętrze '.'.
+        
     }
 
     private static void Task3()
     {
         char[,] map = DungeonMap.Create(12, 7);
-        // TODO: dodaj wyjście, skarb i przeszkody.
-        
+        map[1, 10] = '>';
+        map[4, 8] = '$';
+        map[3, 4] = '#';
+        map[3, 5] = '#';
+        map[3, 6] = '#';
+
+        MapRenderer.Print(map);
+        Console.WriteLine("Legenda:");
+        Console.WriteLine("# - ściana");
+        Console.WriteLine(". - podłoga");
+        Console.WriteLine("> - wyjście");
+        Console.WriteLine("$ - skarb");
+
     }
 
     private static void Task4()
     {
         char[,] map = DungeonMap.CreateSample();
-        // TODO: wyświetl '@' jako nakładkę, nie zapisując go do mapy.
-        MapRenderer.Print(map, PlayerX, PlayerY);
+
+        int playerX = 2;
+        int playerY = 2;
+        
+        MapRenderer.Print(map, playerX, playerY);
+        Console.WriteLine(map[playerX, playerY]);
+
+        playerX = 10;
+        playerY = 1;
+        
+        MapRenderer.Print(map, playerX, playerY);
+        Console.WriteLine(map[playerX, playerY]);
     }
 
     private static void Task5()
     {
         char[,] map = DungeonMap.CreateSample();
-        int[,] coordinates = { { 2, 2 }, { 0, 0 }, { 20, 3 }, { 10, 5 } };
+        int[,] coordinates = { { 2, 2 }, { 0, 0 },{-1, 2},{2, 1},{12, 3}, {3, 7}, {10, 1 }};
 
         for (int i = 0; i < coordinates.GetLength(0); i++)
         {
@@ -118,8 +139,35 @@ public static class Program
     private static void Task6()
     {
         char[,] map = DungeonMap.CreateSample();
-        MapRenderer.Print(map, PlayerX, PlayerY);
-        Console.WriteLine("TODO: uzupełnij raport mapy.");
+
+        int width = map.GetLength(1);
+        int height = map.GetLength(0);
+
+        int walls = DungeonMap.CountSymbol(map, '#');
+        int floors = DungeonMap.CountSymbol(map, '.');
+        int treasures = DungeonMap.CountSymbol(map, '$');
+        int exits = DungeonMap.CountSymbol(map, '>');
+
+        Console.WriteLine($"Rozmiar: {width} x {height}");
+        Console.WriteLine($"Ściany: {walls}");
+        Console.WriteLine($"Podłoga: {floors}");
+        Console.WriteLine($"Skarby: {treasures}");
+
+        if (DungeonMap.TryFindSymbol(
+                map, '>', out int exitX, out int exitY))
+        {
+            Console.WriteLine($"Wyjście: x={exitX}, y={exitY}");
+        }
+        else
+        {
+            Console.WriteLine("Nie znaleziono wyjścia.");
+        }
+
+        int total = walls + floors + treasures + exits;
+
+        Console.WriteLine($"Suma symboli: {total}");
+        Console.WriteLine($"Liczba pól: {map.Length}");
+        Console.WriteLine($"Czy suma jest poprawna: {total == map.Length}");
     }
 
     private static void Task7()

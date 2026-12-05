@@ -2,7 +2,7 @@ namespace FirstDungeonMap.App.UI;
 
 public static class MapRenderer
 {
-    public static void Print(char[,] map, int playerX = 2, int playerY = 2)
+    public static void Print(char[,] map, int playerX = -1, int playerY = -1)
     {
         int weidth = map.GetLength(0);
         int heigth = map.GetLength(1);
